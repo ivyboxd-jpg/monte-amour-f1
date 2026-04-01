@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFFICIAL REPORT | CIRCUIT DE "I LOVE YOU MORE"</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --f1-red: #e10600;
+            --carbon: #0a0a0a;
+            --surface: #121212;
+            --gold: #d4af37;
+            --s1: #f9d807; /* Yellow */
+            --s2: #00d200; /* Green */
+            --s3: #b62ad0; /* Purple */
+            --f1-font: 'Bebas Neue', sans-serif;
+            --body-font: 'Montserrat', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: var(--carbon); 
+            color: white; 
+            font-family: var(--body-font); 
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+
+        /* NAV */
+        nav {
+            background: #000;
+            padding: 15px 0;
+            border-bottom: 3px solid var(--f1-red);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        .f1-logo { height: 20px; }
+        .session-tag { font-family: var(--f1-font); font-size: 1rem; letter-spacing: 1px; color: var(--f1-red); }
+
+        /* HERO */
+        .hero { padding: 80px 0 60px; text-align: center; border-bottom: 1px solid #1a1a1a; }
+        .hero p { font-size: 0.75rem; letter-spacing: 5px; color: #666; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+        .hero h1 { font-family: var(--f1-font); font-size: clamp(3.5rem, 12vw, 8rem); font-style: italic; line-height: 0.9; }
+
+        /* MAIN GRID */
+        .main-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; padding: 50px 0; }
+        .card { background: var(--surface); padding: 30px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+        .card-header { font-family: var(--f1-font); font-size: 1.8rem; margin-bottom: 25px; border-left: 5px solid var(--f1-red); padding-left: 15px; }
+
+        /* MAP */
+        .map-svg { width: 100%; height: auto; margin-bottom: 20px; }
+
+        /* SECTOR TELEMETRY (MOBILE FRIENDLY) */
+        .sector-telemetry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .sector-box {
+            background: rgba(255,255,255,0.03);
+            padding: 15px 10px;
+            text-align: center;
+            border-top: 3px solid #333;
+        }
+        .sector-box.s1 { border-top-color: var(--s1); }
+        .sector-box.s2 { border-top-color: var(--s2); }
+        .sector-box.s3 { border-top-color: var(--s3); }
+        
+        .sector-name { font-family: var(--f1-font); font-size: 0.9rem; color: #888; display: block; }
+        .sector-val { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; color: #fff; margin-top: 5px; display: block; letter-spacing: 1px; }
+
+        /* CLASSIFICATION TABLE */
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 15px 0; border-bottom: 1px solid #222; font-weight: 700; font-size: 0.85rem; }
+        .pos { font-family: var(--f1-font); font-size: 1.8rem; color: var(--f1-red); width: 50px; font-style: italic; }
+        .label { font-size: 0.55rem; color: #555; text-transform: uppercase; display: block; margin-bottom: 2px; }
+        .purple { color: var(--s3); font-family: var(--f1-font); font-size: 1.1rem; }
+
+        /* PERFORMANCE GRID */
+        .perf-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 15px; 
+            padding: 40px 0; 
+            text-align: center; 
+        }
+        .perf-val { font-family: var(--f1-font); font-size: 2.2rem; color: var(--f1-red); display: block; }
+        .perf-label { font-size: 0.6rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* HALL OF FAME / TROPHY */
+        .hof-section { padding: 100px 0; text-align: center; background: #000; }
+        .trophy-svg { width: 180px; margin-bottom: 40px; filter: drop-shadow(0 15px 30px rgba(212, 175, 55, 0.2)); }
+        
+        .hof-kicker { 
+            font-size: 0.8rem; 
+            font-weight: 800; 
+            letter-spacing: 10px; 
+            color: var(--gold); 
+            text-transform: uppercase; 
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hof-name {
+            font-family: var(--f1-font);
+            font-size: clamp(4rem, 15vw, 10rem);
+            line-height: 0.8;
+            font-style: italic;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff 40%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        footer { padding: 40px 0; text-align: center; border-top: 1px solid #1a1a1a; font-size: 0.6rem; letter-spacing: 3px; color: #333; }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 800px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .perf-grid { grid-template-columns: 1fr 1fr; }
+            .sector-telemetry { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+            .hof-name { font-size: 4.5rem; }
+            .hof-kicker { letter-spacing: 5px; font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-flex">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/F1.svg" class="f1-logo" alt="F1">
+            <span class="session-tag">SESSION COMPLETED // LAP 10</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <p>10-Month Season Review</p>
+            <h1>Aaradhya <br> Grand Prix</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="main-grid">
+            <!-- MAP & SECTORS -->
+            <div class="card">
+                <h2 class="card-header">Circuit de "I Love You More"</h2>
+                <svg class="map-svg" viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 250 L80 100 L250 80 L320 120 L320 180 L280 200 L350 220 L450 150 L550 180 L520 300 L150 300 Z" 
+                          fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/>
+                    
+                    <path d="M50 250 L80 100 L250 80" fill="none" stroke="var(--s1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M250 80 L320 120 L320 180 L280 200 L350 220 L450 150 L550 180" fill="none" stroke="var(--s2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M550 180 L520 300 L150 300 L50 250" fill="none" stroke="var(--s3)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <circle cx="150" cy="300" r="8" fill="white">
+                        <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite" />
+                    </circle>
+                </svg>
+
+                <!-- FIXED MOBILE SECTOR TEXT -->
+                <div class="sector-telemetry">
+                    <div class="sector-box s1">
+                        <span class="sector-name">Sector 1</span>
+                        <span class="sector-val">Foundations</span>
+                    </div>
+                    <div class="sector-box s2">
+                        <span class="sector-name">Sector 2</span>
+                        <span class="sector-val">Tunnel (Growth)</span>
+                    </div>
+                    <div class="sector-box s3">
+                        <span class="sector-name">Sector 3</span>
+                        <span class="sector-val">Paddock (Dominance)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLE -->
+            <div class="card">
+                <h2 class="card-header">Classification</h2>
+                <table>
+                    <tr>
+                        <td class="pos">01</td>
+                        <td><span class="label">Event</span>First Message</td>
+                        <td style="text-align:right">MAY 19</td>
+                    </tr>
+                    <tr>
+                        <td class="pos">02</td>
+                        <td><span class="label">Event</span>FaceTime Debut</td>
+                        <td style="text-align:right" class="purple">FASTEST</td>
+                    </tr>
+                    <tr>
+                        <td class="pos">03</td>
+                        <td><span class="label">Event</span>100 Voice Notes</td>
+                        <td style="text-align:right">RELIABLE</td>
+                    </tr>
+                    <tr>
+                        <td class="pos">04</td>
+                        <td><span class="label">Event</span>6-Month Mark</td>
+                        <td style="text-align:right">CHAMP</td>
+                    </tr>
+                    <tr>
+                        <td class="pos">05</td>
+                        <td><span class="label">Event</span>Exam Support</td>
+                        <td style="text-align:right" class="purple">PURPLE</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- PERFORMANCE DATA -->
+        <section class="perf-grid">
+            <div><span class="perf-val">100</span><span class="perf-label">Chemistry</span></div>
+            <div><span class="perf-val">99</span><span class="perf-label">Kindness</span></div>
+            <div><span class="perf-val">98</span><span class="perf-label">Patience</span></div>
+            <div><span class="perf-val">∞</span><span class="perf-label">Support</span></div>
+        </section>
+    </main>
+
+    <!-- TROPHY SECTION -->
+    <section class="hof-section">
+        <div class="container">
+            <!-- SLEEK PILLAR TROPHY (NO HANDLES) -->
+            <svg class="trophy-svg" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gold-pillar" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#8a6d3b" />
+                        <stop offset="30%" style="stop-color:#d4af37" />
+                        <stop offset="50%" style="stop-color:#f9e27d" />
+                        <stop offset="70%" style="stop-color:#d4af37" />
+                        <stop offset="100%" style="stop-color:#8a6d3b" />
+                    </linearGradient>
+                </defs>
+                <path d="M42 140 L34 30 Q50 10 66 30 L58 140 Z" fill="url(#gold-pillar)" />
+                <path d="M46 140 L40 30 Q50 20 60 30 L54 140 Z" fill="rgba(0,0,0,0.18)" />
+                <path d="M49 135 L45 35 Q50 30 55 35 L51 135 Z" fill="rgba(255,255,255,0.2)" />
+                <rect x="25" y="140" width="50" height="8" fill="#000" />
+                <rect x="20" y="148" width="60" height="2" fill="var(--f1-red)" />
+            </svg>
+
+            <span class="hof-kicker">INDUCTED: HALL OF FAME</span>
+            <h2 class="hof-name">AARADHYA</h2>
+            
+            <p style="margin-top: 50px; font-weight: 700; color: #444; letter-spacing: 4px; font-size: 0.65rem; text-transform: uppercase;">
+                CONSTRUCTOR CHAMPION: TEAM NIV-AARADHYA // REFRESH LAP 11
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        OFFICIAL FIA COMMUNIQUE // CIRCUIT DE "I LOVE YOU MORE" // VALIDATED BY NIV
+    </footer>
+
+</body>
+</html>
